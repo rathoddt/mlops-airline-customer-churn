@@ -1,0 +1,18 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+mlflow.db
+mlruns/
+mlartifacts/
+.env
+# DVC manages these (kept out of git)
+/data/raw/*.csv
+/data/interim
+/data/processed
+/models
+/submissions.csv
+/reports
+/metrics
+.dvc/cache

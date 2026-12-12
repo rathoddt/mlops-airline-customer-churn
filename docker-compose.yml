@@ -1,0 +1,38 @@
+services:
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:latest
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --default-artifact-root /mlflow/artifacts
+    ports: ["5000:5000"]
+    volumes: [mlflow-data:/mlflow]
+
+  batch:
+    build: .
+    image: churn-batch
+    profiles: ["batch"]       # docker compose --profile batch run --rm batch
+    volumes: ["./data:/app/data", "./models:/app/models"]
+    command: python -m churn.predict /app/data/raw/test.csv /app/data/submissions.csv
+
+  pushgateway:
+    image: prom/pushgateway:latest
+    ports: ["9091:9091"]
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports: ["9090:9090"]
+    volumes: ["./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    depends_on: [pushgateway]
+
+  grafana:
+    image: grafana/grafana:latest
+    ports: ["3000:3000"]
+    volumes:
+      - ./docker/grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana-data:/var/lib/grafana
+    depends_on: [prometheus]
+
+volumes:
+  mlflow-data:
+  grafana-data:
