@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import pandas as pd
-
 from .config import RATING_COLS, RAW_TARGET, TARGET, TARGET_MAPPING
 
 
