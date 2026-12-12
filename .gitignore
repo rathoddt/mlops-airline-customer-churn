@@ -8,6 +8,7 @@ mlruns/
 mlartifacts/
 .env
 # DVC manages these (kept out of git)
+data/
 /data/raw/*.csv
 /data/interim
 /data/processed
